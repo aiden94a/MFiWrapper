@@ -14,7 +14,7 @@
  */
 
 #include "HIDPad.h"
-#include "../MFiWrapper.h"
+#include "MFiWrapper.h"
 
 
 HIDPad::Interface::Interface(HIDManager::Connection* aConnection) :
@@ -25,10 +25,10 @@ HIDPad::Interface::Interface(HIDManager::Connection* aConnection) :
 
 HIDPad::Interface::~Interface()
 {
-    detach_tweak_controller(this);
+    MFiWrapper::DetachController(this);
 }
 
 void HIDPad::Interface::FinalizeConnection()
 {
-    attach_tweak_controller(this);
+    MFiWrapper::AttachController(this);
 }
