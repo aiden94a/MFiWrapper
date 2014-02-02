@@ -16,6 +16,7 @@
 #pragma once
 
 #include <Foundation/Foundation.h>
+#include "protocol.h"
 
 namespace MFiWrapperFrontend {
 
@@ -23,5 +24,11 @@ NSArray* GetControllers();
 void StartWirelessControllerDiscovery();
 void StopWirelessControllerDiscovery();
 void SetControllerIndex(uint32_t aHandle, int32_t aIndex);
+
+// These are external so they can be called from keyboard.mm
+void HandlePacketConnect(const MFiWDataPacket* aPacket);
+void HandlePacketDisconnect(const MFiWDataPacket* aPacket);
+void HandlePacketInputState(const MFiWDataPacket* aPacket);
+void HandlePacketPausePressed(const MFiWDataPacket* aPacket);
 
 }
